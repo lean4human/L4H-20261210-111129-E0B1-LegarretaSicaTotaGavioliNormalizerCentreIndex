@@ -24,6 +24,30 @@
           "value": "本题询问在存在拥有多个共轭子群的正规化子时，正规化子的共轭类个数能否控制群模去中心后所得商群的大小。"
         }
       },
+      "review": {
+        "boundary_cases": "The top subgroup is exempt from the strict normalizer condition but is a witness for the normalizer subtype. The strict gap excludes equality. The class-count hypothesis excludes infinite class quotients, and arbitrary group size and infinite cardinal counts are preserved.",
+        "correspondence": {
+          "conclusion": "There exists one function B from natural numbers to natural numbers such that the centre-index cardinal of every eligible group is at most the finite cardinal B(ω(G)).",
+          "correspondence": "The frozen positive proposition follows the source question and places the existential bound before the universal group quantifier. Its finite-class antecedent makes Nat.card faithful, and its cardinal comparisons retain the general group scope.",
+          "definitions": "Section 1, printed p. 1170, defines s(G), ω(G) and NC. The frozen subtype counts distinct normalizers, the conjugacy setoid and quotient count their G-conjugacy classes, and the quotient by the centre defines the centre-index cardinal.",
+          "hypotheses": "For each group G every proper subgroup is strictly contained in its normalizer, its normalizer-conjugacy quotient is finite, and the cardinal of normalizers strictly exceeds the finite-cardinal class count.",
+          "reviewer": "site-review-pEs0NWdSjlx6LOnyCHH6-hlnoh94j8uc4Q0r-DCgDSk",
+          "scope": "This is the first question of Question 3.3 in the 2010 journal version. The second sentence asks an independent finite p-group question. The preceding class-two example and Question 3.2 have distinct scopes. The first question remains open in this paper.",
+          "source_statement": "Section 3, Question 3.3, first question, printed p. 1174 (PDF p. 6). Let G satisfy the normalizer condition and have finite ω(G). If s(G)>ω(G), the authors ask whether |G:Z(G)| is ω(G)-bounded."
+        },
+        "dependencies": "Target.lean imports Mathlib only. Its private helper definitions and setoid expose the source objects directly. The optional proof cites the immutable TrureTuring result at the recorded revision. Elaboration and solution verification are delegated to the service and repository CI.",
+        "domains": "G ranges over Type with a Group instance, as in the fixed upstream claim. The normalizer witness ranges over all subgroups of G. The normalizer-class quotient is finite on the hypotheses. The bound has natural input and output and both potentially infinite quantities use Cardinal.",
+        "evidence": {
+          "audit_sha256": "35529407681cec1f153cb6373d676d8e8b8795df48aa4ae8c28e676713442a6a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7f565c9a0a1b7ff8d3bfafbf7222e0f37e7c6ef10d96c8c82ef42b10fd896fe"
+        },
+        "nonvacuity": "The normalizer subtype and quotient are inhabited by the whole group. The fixed upstream family has ten normalizers and eight conjugacy classes and satisfies NC, with centre index 8p². These recorded statements demonstrate that the full antecedent is realizable.",
+        "preparer": "site-publication-c1dacf4f57198320523b7eaebc6b0466567aaadc",
+        "reviewer": "site-review-pEs0NWdSjlx6LOnyCHH6-hlnoh94j8uc4Q0r-DCgDSk",
+        "source_sha256": "f77293028c6540dd097754be714e401e5fba8e8b0bc26b4406e9417296d124d7",
+        "target_digest": "fb3cd6390d16b98a4cdce7b50cc3023738bb6a0981c63fb136a3af3441b5f455"
+      },
       "source": {
         "authors": [
           "Leire Legarreta",
@@ -37,7 +61,7 @@
         "revision": "c1dacf4f57198320523b7eaebc6b0466567aaadc",
         "sha256": "f77293028c6540dd097754be714e401e5fba8e8b0bc26b4406e9417296d124d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb3cd6390d16b98a4cdce7b50cc3023738bb6a0981c63fb136a3af3441b5f455"
     }
   }

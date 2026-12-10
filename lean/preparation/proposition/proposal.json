@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The normalizer condition means $H<N_G(H)$ for every proper subgroup $H<G$, where $N_G(H)=\\{g\\in G\\mid gHg^{-1}=H\\}$.",
+      "id": "normalizer-condition",
+      "lean_fragment": "(∀ H : Subgroup G, H ≠ ⊤ → H < Subgroup.normalizer (H : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s(G)$ count the distinct subgroups of the form $N_G(H)$ for $H\\le G$",
+      "id": "distinct-normalizers",
+      "lean_fragment": "{N : Subgroup G // ∃ H : Subgroup G, N = Subgroup.normalizer H}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\omega(G)$ count their conjugacy classes under $G$.",
+      "id": "normalizer-conjugacy",
+      "lean_fragment": "∃ g : G, ∀ x : G, x ∈ A ↔ g * x * g⁻¹ ∈ B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that every such group $G$",
+      "id": "uniform-natural-bound",
+      "lean_fragment": "∃ B : ℕ → ℕ,\n    ∀ (G : Type) [Group G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with finite $\\omega(G)$",
+      "id": "finite-class-count",
+      "lean_fragment": "Finite (legarretaNormalizerClass G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$s(G)>\\omega(G)$ satisfies $[G:Z(G)]\\le B(\\omega(G))$?",
+      "id": "strict-gap",
+      "lean_fragment": "((legarretaOmega G : ℕ) : Cardinal) < legarretaSCard G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $[G:Z(G)]\\le B(\\omega(G))$?",
+      "id": "centre-index-bound",
+      "lean_fragment": "legarretaCentreIndex G ≤ ((B (legarretaOmega G) : ℕ) : Cardinal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group $G$ may be infinite. The number $s(G)$ and the index $[G:Z(G)]$ are compared as cardinals, with natural numbers identified with their finite cardinals.",
+      "id": "infinite-groups-and-cardinals",
+      "lean_fragment": "((legarretaOmega G : ℕ) : Cardinal) < legarretaSCard G →\n      legarretaCentreIndex G ≤ ((B (legarretaOmega G) : ℕ) : Cardinal)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1dacf4f57198320523b7eaebc6b0466567aaadc",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the first question of Question 3.3 as a single natural-valued bound valid for every eligible group, using cardinal counts and an explicit finite-class hypothesis. The exact same general claim is the subject of the recorded TrureTuring refutation.",
+      "credit": "Leire Legarreta, Carmela Sica, Maria Tota and Norberto Gavioli posed Question 3.3 in their 2010 International Journal of Algebra paper, printed page 1174. TrureTuring records the formal refutation at revision 1161e97e2525bf5f234321685d4420c8c52f30a4, declaration D5.S3.FiniteGroups.NormalizerCentreIndex.LegarretaSicaTotaGavioli.result.",
+      "motivation": "The number of normalizer conjugacy classes can conceal many distinct normalizers. The authors ask whether a strict gap between these counts, together with the normalizer condition, forces a quantitative upper bound on the index of the centre.",
+      "statement": "Let $G$ be a group satisfying the normalizer condition. Let $s(G)$ count the distinct subgroups of the form $N_G(H)$ for $H\\le G$, and let $\\omega(G)$ count their conjugacy classes under $G$.\n\nIs there a function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that every such group $G$ with finite $\\omega(G)$ and $s(G)>\\omega(G)$ satisfies $[G:Z(G)]\\le B(\\omega(G))$?",
+      "title": "Legarreta–Sica–Tota–Gavioli Question 3.3 on the centre index"
+    },
+    "zh": {
+      "contribution": "本目标将问题 3.3 的第一个子问精确表述为对所有满足条件的群成立的自然数值统一上界，保留共轭类有限的假设并使用基数比较。TrureTuring 的既有形式化否证对应这一一般命题。",
+      "credit": "问题由 Leire Legarreta、Carmela Sica、Maria Tota 和 Norberto Gavioli 在 2010 年 International Journal of Algebra 论文第 1174 页提出。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 D5.S3.FiniteGroups.NormalizerCentreIndex.LegarretaSicaTotaGavioli.result 中登记形式化否证。",
+      "motivation": "正规化子的共轭类个数可能掩盖不同正规化子子群的实际个数。作者希望知道，正规化子条件以及这两个个数之间的严格差距能否保证群中心指数具有统一的定量上界。",
+      "statement": "设群 $G$ 满足正规化子条件。令 $s(G)$ 为形如 $N_G(H)$（$H\\le G$）的不同子群的个数，令 $\\omega(G)$ 为这些正规化子在 $G$ 中的共轭类个数。\n\n是否存在函数 $B\\colon\\mathbb{N}\\to\\mathbb{N}$，使得对每个满足上述条件且 $\\omega(G)$ 有限、$s(G)>\\omega(G)$ 的群 $G$，都有 $[G:Z(G)]\\le B(\\omega(G))$？",
+      "title": "Legarreta、Sica、Tota 与 Gavioli 关于群中心指数的问题 3.3"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111129-E0B1-LegarretaSicaTotaGavioliNormalizerCentreIndex",
+  "review_scope": {
+    "boundary_cases": "The top subgroup is exempt from the strict normalizer condition but is a witness for the normalizer subtype. The strict gap excludes equality. The class-count hypothesis excludes infinite class quotients, and arbitrary group size and infinite cardinal counts are preserved.",
+    "correspondence": {
+      "conclusion": "There exists one function B from natural numbers to natural numbers such that the centre-index cardinal of every eligible group is at most the finite cardinal B(ω(G)).",
+      "correspondence": "The frozen positive proposition follows the source question and places the existential bound before the universal group quantifier. Its finite-class antecedent makes Nat.card faithful, and its cardinal comparisons retain the general group scope.",
+      "definitions": "Section 1, printed p. 1170, defines s(G), ω(G) and NC. The frozen subtype counts distinct normalizers, the conjugacy setoid and quotient count their G-conjugacy classes, and the quotient by the centre defines the centre-index cardinal.",
+      "hypotheses": "For each group G every proper subgroup is strictly contained in its normalizer, its normalizer-conjugacy quotient is finite, and the cardinal of normalizers strictly exceeds the finite-cardinal class count.",
+      "reviewer": "site-review-pEs0NWdSjlx6LOnyCHH6-hlnoh94j8uc4Q0r-DCgDSk",
+      "scope": "This is the first question of Question 3.3 in the 2010 journal version. The second sentence asks an independent finite p-group question. The preceding class-two example and Question 3.2 have distinct scopes. The first question remains open in this paper.",
+      "source_statement": "Section 3, Question 3.3, first question, printed p. 1174 (PDF p. 6). Let G satisfy the normalizer condition and have finite ω(G). If s(G)>ω(G), the authors ask whether |G:Z(G)| is ω(G)-bounded."
+    },
+    "dependencies": "Target.lean imports Mathlib only. Its private helper definitions and setoid expose the source objects directly. The optional proof cites the immutable TrureTuring result at the recorded revision. Elaboration and solution verification are delegated to the service and repository CI.",
+    "domains": "G ranges over Type with a Group instance, as in the fixed upstream claim. The normalizer witness ranges over all subgroups of G. The normalizer-class quotient is finite on the hypotheses. The bound has natural input and output and both potentially infinite quantities use Cardinal.",
+    "nonvacuity": "The normalizer subtype and quotient are inhabited by the whole group. The fixed upstream family has ten normalizers and eight conjugacy classes and satisfies NC, with centre index 8p². These recorded statements demonstrate that the full antecedent is realizable.",
+    "preparer": "site-publication-c1dacf4f57198320523b7eaebc6b0466567aaadc",
+    "reviewer": "site-review-pEs0NWdSjlx6LOnyCHH6-hlnoh94j8uc4Q0r-DCgDSk",
+    "source_sha256": "f77293028c6540dd097754be714e401e5fba8e8b0bc26b4406e9417296d124d7",
+    "target_digest": "fb3cd6390d16b98a4cdce7b50cc3023738bb6a0981c63fb136a3af3441b5f455"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leire Legarreta",
+      "Carmela Sica",
+      "Maria Tota",
+      "Norberto Gavioli"
+    ],
+    "locator": "§3, Question 3.3, first question, printed p. 1174 (PDF p. 6).",
+    "path": "README.md",
+    "prior_credit": "Legarreta, Sica, Tota and Gavioli pose Question 3.3 in the 2010 paper and leave its first question open. TrureTuring formalizes a counterexample to a uniform natural-valued bound in its LegarretaSicaTotaGavioli.result declaration. The counterexamples are finite nilpotent groups with eight normalizer conjugacy classes and unbounded centre index.",
+    "revision": "c1dacf4f57198320523b7eaebc6b0466567aaadc",
+    "sha256": "f77293028c6540dd097754be714e401e5fba8e8b0bc26b4406e9417296d124d7"
+  },
+  "source_digest": "f77293028c6540dd097754be714e401e5fba8e8b0bc26b4406e9417296d124d7",
+  "sources": {
+    "README.md": {
+      "sha256": "f77293028c6540dd097754be714e401e5fba8e8b0bc26b4406e9417296d124d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The type of distinct normalizer subgroups of `G`. -/\nprivate def legarretaNormalizerWitness (G : Type) [Group G] :=\n  {N : Subgroup G // ∃ H : Subgroup G, N = Subgroup.normalizer H}\n\n/-- Conjugacy of subgroups, written with the source's `g H g⁻¹` action. -/\nprivate def legarretaConjEquivalent {G : Type} [Group G] (A B : Subgroup G) : Prop :=\n  ∃ g : G, ∀ x : G, x ∈ A ↔ g * x * g⁻¹ ∈ B\n\nprivate theorem legarretaConjEquivalentRefl {G : Type} [Group G] (A : Subgroup G) :\n    legarretaConjEquivalent A A := by\n  refine ⟨1, ?_⟩\n  intro x\n  simp\n\nprivate theorem legarretaConjEquivalentSymm {G : Type} [Group G] {A B : Subgroup G}\n    (h : legarretaConjEquivalent A B) : legarretaConjEquivalent B A := by\n  rcases h with ⟨g, hg⟩\n  refine ⟨g⁻¹, ?_⟩\n  intro x\n  constructor\n  · intro hx\n    have h' := (hg (g⁻¹ * x * g)).mpr ?_\n    · simpa [mul_assoc] using h'\n    · simpa [mul_assoc] using hx\n  · intro hx\n    have h' := (hg (g⁻¹ * x * g)).mp ?_\n    · simpa [mul_assoc] using h'\n    · simpa [mul_assoc] using hx\n\nprivate theorem legarretaConjEquivalentTrans {G : Type} [Group G] {A B C : Subgroup G}\n    (hAB : legarretaConjEquivalent A B) (hBC : legarretaConjEquivalent B C) :\n    legarretaConjEquivalent A C := by\n  rcases hAB with ⟨g, hg⟩\n  rcases hBC with ⟨h, hh⟩\n  refine ⟨h * g, ?_⟩\n  intro x\n  rw [show (h * g) * x * (h * g)⁻¹ = h * (g * x * g⁻¹) * h⁻¹ by simp [mul_assoc]]\n  exact (hg x).trans (hh (g * x * g⁻¹))\n\nprivate def legarretaNormalizerSetoid (G : Type) [Group G] : Setoid (legarretaNormalizerWitness G) where\n  r A B := legarretaConjEquivalent A.1 B.1\n  iseqv := {\n    refl := fun A => legarretaConjEquivalentRefl A.1\n    symm := fun h => legarretaConjEquivalentSymm h\n    trans := fun h₁ h₂ => legarretaConjEquivalentTrans h₁ h₂\n  }\n\n/-- The conjugacy-class quotient of the source's normalizer subgroups. -/\nprivate def legarretaNormalizerClass (G : Type) [Group G] := Quotient (legarretaNormalizerSetoid G)\n\n/-- `s(G)`: the cardinal of the distinct normalizer subgroups. -/\nprivate def legarretaSCard (G : Type) [Group G] : Cardinal := Cardinal.mk (legarretaNormalizerWitness G)\n\n/-- `ω(G)`: the number of conjugacy classes of normalizers, when finite. -/\nprivate noncomputable def legarretaOmega (G : Type) [Group G] : ℕ := Nat.card (legarretaNormalizerClass G)\n\n/-- The centre-index cardinal `|G : Z(G)|`. -/\nprivate def legarretaCentreIndex (G : Type) [Group G] : Cardinal :=\n  Cardinal.mk (G ⧸ Subgroup.center G)\n\n/-- Legarreta, Sica, Tota and Gavioli, Question 3.3, first question, p. 1174. -/\ndef wishpool_target_prop : Prop :=\n  ∃ B : ℕ → ℕ,\n    ∀ (G : Type) [Group G],\n      (∀ H : Subgroup G, H ≠ ⊤ → H < Subgroup.normalizer (H : Set G)) →\n      Finite (legarretaNormalizerClass G) →\n      ((legarretaOmega G : ℕ) : Cardinal) < legarretaSCard G →\n      legarretaCentreIndex G ≤ ((B (legarretaOmega G) : ℕ) : Cardinal)\n",
+    "state": "preparing",
+    "target_digest": "fb3cd6390d16b98a4cdce7b50cc3023738bb6a0981c63fb136a3af3441b5f455"
+  },
+  "target_id": "proposition"
+}

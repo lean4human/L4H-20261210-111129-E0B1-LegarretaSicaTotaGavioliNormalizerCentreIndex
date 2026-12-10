@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The top subgroup is exempt from the strict inequality, while the trivial subgroup is included when G is nontrivial.",
+      "clause": "normalizer-condition",
+      "conclusion": "This predicate serves as the antecedent of the requested centre-index bound and exactly reproduces NC in section 1.",
+      "definitions": "Mathlib Subgroup.normalizer uses preservation of a subgroup under conjugation, matching the displayed set of elements g with gHg⁻¹ = H.",
+      "dependencies": "The subgroup lattice, top subgroup, strict inclusion and normalizer are supplied by Mathlib, as imported by frozen Target.lean.",
+      "hypotheses": "The strict containment in the normalizer is demanded for every proper subgroup. No assumption of finite G or prime-power order is added.",
+      "nonvacuity": "The fixed upstream family is finite nilpotent and its family_nc declaration establishes exactly this quantified assumption.",
+      "quantifiers": "For each group G, the source universally quantifies over its proper subgroups H, precisely as the Lean implication with H ≠ ⊤.",
+      "scope_and_credit": "The NC definition occurs in section 1, printed page 1170, and is invoked by the authors in the first question of 3.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The whole group is one normalizer, realized by H = G. Different witnesses may yield the same subtype value, and an infinite family has its actual cardinality.",
+      "clause": "distinct-normalizers",
+      "conclusion": "The resulting cardinal is precisely s(G) in the source and appears as the larger quantity in the strict comparison.",
+      "definitions": "legarretaNormalizerWitness is the subtype of subgroup values that arise as normalizers. legarretaSCard takes its Cardinal.mk, so repeated normalizers count once.",
+      "dependencies": "The definition depends only on Mathlib Subgroup.normalizer, the subtype and Cardinal.mk. There is no chosen list or finite enumeration in the target.",
+      "hypotheses": "NC applies to the group but imposes no restriction on the witness H used to form the set of normalizers.",
+      "nonvacuity": "The normalizer of G confirms the subtype is inhabited. The recorded upstream examples give ten distinct normalizer values, so the strict-gap setting is inhabited.",
+      "quantifiers": "The existential witness H ranges over every subgroup of the fixed G. The resulting subtype ranges over the values N, with equality of subgroup values.",
+      "scope_and_credit": "Section 1 defines s(G) as the number of normalizers. The formalization follows that definition for the general group scope of Question 3.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The class of G itself is included. Singleton conjugacy classes of normal normalizers and classes containing several conjugate normalizers both enter the quotient.",
+      "clause": "normalizer-conjugacy",
+      "conclusion": "The quotient counts the conjugacy classes of normalizers, and legarretaOmega is its natural cardinality for the finite case.",
+      "definitions": "The membership biconditional expresses B = gAg⁻¹. The reflexive, symmetric and transitive relation is installed as a setoid on the normalizer subtype, whose quotient is legarretaNormalizerClass.",
+      "dependencies": "The private equivalence proofs construct the setoid using multiplication, inverse and the group laws. Quotient and Nat.card provide the class object and count.",
+      "hypotheses": "The relation compares normalizer subgroup values under inner conjugation of G. Finiteness of the quotient is assumed separately in wishpool_target_prop.",
+      "nonvacuity": "The whole group supplies a class, and the fixed family has eight classes of ten normalizers, showing that the relation can identify distinct normalizers.",
+      "quantifiers": "The witness for equivalence is a single g in G together with the membership equivalence for every x in G.",
+      "scope_and_credit": "Section 1, printed page 1170, distinguishes normalizers and their conjugacy classes under the group. The subsequent Question 3.3 uses that same ω(G).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean quantifier uses G : Type, as in the fixed upstream claim. Finite counterexamples of this universe already suffice to refute the general question.",
+      "clause": "uniform-natural-bound",
+      "conclusion": "For a given eligible G the value B(ω(G)) is its proposed upper bound, with the same B shared across groups.",
+      "definitions": "The input and output of B are natural numbers, matching the quantitative reading of ω-boundedness and the natural class count under the finite-class hypothesis.",
+      "dependencies": "The function is a Lean natural-number function; its value is cast into Cardinal for comparison with the centre index.",
+      "hypotheses": "The scope is all groups satisfying NC with finite ω(G) and the strict gap. No Finite G or IsPGroup hypothesis occurs in this target.",
+      "nonvacuity": "The fixed upstream declaration exhibits eligible groups all having ω(G)=8, so the value B(8) must bound an actual family simultaneously.",
+      "quantifiers": "The existential function B precedes the universal group quantifier, hence one bound depending only on the class count is required for every eligible G.",
+      "scope_and_credit": "The first question of Question 3.3 asks for an ω(G)-bound. The preceding discussion treats varying primes and unbounded finite indices, confirming the natural-valued interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A quotient with infinitely many classes cannot satisfy this antecedent. The convention for Nat.card on infinite types thus cannot introduce a spurious zero class count.",
+      "clause": "finite-class-count",
+      "conclusion": "This antecedent makes the natural cardinality legarretaOmega the genuine finite class count used as the input to B.",
+      "definitions": "legarretaNormalizerClass is the quotient of normalizer subgroup values, and legarretaOmega is Nat.card of that quotient.",
+      "dependencies": "Finite and Nat.card are applied to the same quotient type, preserving the relationship between the finiteness hypothesis and the function input.",
+      "hypotheses": "The source explicitly assumes finite ω(G). The Lean predicate requires precisely finite classes and leaves finiteness of the group and of s(G) unrestricted.",
+      "nonvacuity": "The group itself supplies a normalizer class, and the recorded family_finite_classes declaration establishes this antecedent for the eight-class family.",
+      "quantifiers": "Every group entering the bound must satisfy finiteness of its entire quotient of normalizer subgroups by conjugacy.",
+      "scope_and_credit": "The source explicitly states this hypothesis in the first sentence of Question 3.3, printed page 1174.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The class-two family directly preceding Question 3.3 has s(G)=ω(G) and is excluded. Infinite s(G) with finite ω(G) remains eligible for the gap.",
+      "clause": "strict-gap",
+      "conclusion": "The requested bound is required under this strict gap, excluding equality cases from the groups on which the bound must hold.",
+      "definitions": "s(G) is a Cardinal and ω(G) is the Nat.card of its finite conjugacy quotient. The latter is cast to Cardinal before comparison.",
+      "dependencies": "The comparison uses the finite-cardinal cast of Nat and the Cardinal order on the subtype cardinal, avoiding Nat.card truncation of infinite s(G).",
+      "hypotheses": "The Lean expression uses ω(G) < s(G), exactly the same strict inequality as s(G) > ω(G) in the question.",
+      "nonvacuity": "The fixed family_s_card and family_omega statements give ten and eight, and family_strict directly verifies the strict comparison.",
+      "quantifiers": "For each group in the scope of the single B, the strict gap is a further antecedent tested after the finite-class hypothesis.",
+      "scope_and_credit": "The authors introduce this strict gap immediately before Question 3.3 to address the failure of their preceding class-two family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An infinite centre index exceeds every finite cardinal and would violate the natural-valued bound. Trivial centre quotient has index one.",
+      "clause": "centre-index-bound",
+      "conclusion": "The orientation is an upper bound on the index, including equality at the bound. The registered target is the positive existential proposition corresponding to the question.",
+      "definitions": "legarretaCentreIndex is Cardinal.mk of G ⧸ Subgroup.center G, the cardinal index of the centre. The bound is the finite cardinal associated to B at ω(G).",
+      "dependencies": "The centre is a normal subgroup, so the quotient counts its cosets. Cardinal.mk and the finite-cardinal cast implement the source index and bound.",
+      "hypotheses": "The normalizer condition, finite class quotient and strict gap are all required before this conclusion. The group may be infinite.",
+      "nonvacuity": "The fixed upstream family has centre index 8p², with ω(G)=8 and strict gap present, so its recorded theorem refutes the asserted uniform inequality.",
+      "quantifiers": "The centre-index inequality is the conclusion for every eligible group under the one previously chosen function B.",
+      "scope_and_credit": "The bound is the exact object of the first question on page 1174. The following finite p-group question is recorded separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Infinite groups with finite class quotient are allowed. Infinite index is faithfully compared with finite cardinals rather than assigned a default natural count.",
+      "clause": "infinite-groups-and-cardinals",
+      "conclusion": "The natural-valued upper bound limits the full centre-index cardinal. The target also faithfully represents the strict gap when s(G) is infinite.",
+      "definitions": "Both distinct-normalizer count and centre-index definitions use Cardinal.mk. The class count uses Nat.card under an explicit Finite hypothesis.",
+      "dependencies": "Mathlib cardinal order and the natural cast supply these comparisons, while the quotient and subtype definitions supply their full cardinalities.",
+      "hypotheses": "The frozen assumptions preserve the source general-group scope. Finite ω(G) is the only explicit finiteness assumption on the quantities.",
+      "nonvacuity": "The registered general assertion can be refuted by an eligible finite family, as the fixed result does, and needs no existence of an infinite witness.",
+      "quantifiers": "The group is universally quantified without a finiteness restriction. For each eligible G the two comparisons interpret natural quantities as finite cardinals.",
+      "scope_and_credit": "Question 3.3 explicitly mentions general NC groups and separately asks about finite p-groups. The cardinal convention is an explicit faithful formalization of the first question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7f565c9a0a1b7ff8d3bfafbf7222e0f37e7c6ef10d96c8c82ef42b10fd896fe",
+  "repository": "lean4human/L4H-20261210-111129-E0B1-LegarretaSicaTotaGavioliNormalizerCentreIndex",
+  "reviewer_operation": "site-review-pEs0NWdSjlx6LOnyCHH6-hlnoh94j8uc4Q0r-DCgDSk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete 2010 journal text, including the definitions of s(G), ω(G) and the normalizer condition on printed page 1170 and Question 3.3 on page 1174. The first question has four mathematical components: NC for arbitrary G, finite normalizer-class count, strict s(G)>ω(G), and one natural-valued bound on the centre-index cardinal depending only on ω(G). All are present in the frozen target and in the two decoded translations. The preceding class-two family has equality of the counts and is excluded by the strict gap. The second sentence of Question 3.3 addresses the finite p-group restriction independently. The authors close by stating their intention to address Questions 3.2 and 3.3 in subsequent work, so the open-question attribution is faithful to this version. The separate fixed TrureTuring declaration refutes the first question, preserving the source authorship and the positive registration direction.",
+  "source_digest": "f77293028c6540dd097754be714e401e5fba8e8b0bc26b4406e9417296d124d7",
+  "target_id": "proposition"
+}

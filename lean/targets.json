@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111129-E0B1-LegarretaSicaTotaGavioliNormalizerCentreIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a group satisfying the normalizer condition. Let $s(G)$ count the distinct subgroups of the form $N_G(H)$ for $H\\le G$, and let $\\omega(G)$ count their conjugacy classes under $G$.\n\nIs there a function $B\\colon\\mathbb{N}\\to\\mathbb{N}$ such that every such group $G$ with finite $\\omega(G)$ and $s(G)>\\omega(G)$ satisfies $[G:Z(G)]\\le B(\\omega(G))$?",
+          "title": "Legarreta–Sica–Tota–Gavioli Question 3.3 on the centre index",
+          "value": "The question asks whether the count of normalizer conjugacy classes controls the size of the central quotient when some normalizer has more than one conjugate."
+        },
+        "zh": {
+          "statement": "设群 $G$ 满足正规化子条件。令 $s(G)$ 为形如 $N_G(H)$（$H\\le G$）的不同子群的个数，令 $\\omega(G)$ 为这些正规化子在 $G$ 中的共轭类个数。\n\n是否存在函数 $B\\colon\\mathbb{N}\\to\\mathbb{N}$，使得对每个满足上述条件且 $\\omega(G)$ 有限、$s(G)>\\omega(G)$ 的群 $G$，都有 $[G:Z(G)]\\le B(\\omega(G))$？",
+          "title": "Legarreta、Sica、Tota 与 Gavioli 关于群中心指数的问题 3.3",
+          "value": "本题询问在存在拥有多个共轭子群的正规化子时，正规化子的共轭类个数能否控制群模去中心后所得商群的大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leire Legarreta",
+          "Carmela Sica",
+          "Maria Tota",
+          "Norberto Gavioli"
+        ],
+        "locator": "§3, Question 3.3, first question, printed p. 1174 (PDF p. 6).",
+        "path": "README.md",
+        "prior_credit": "Legarreta, Sica, Tota and Gavioli pose Question 3.3 in the 2010 paper and leave its first question open. TrureTuring formalizes a counterexample to a uniform natural-valued bound in its LegarretaSicaTotaGavioli.result declaration. The counterexamples are finite nilpotent groups with eight normalizer conjugacy classes and unbounded centre index.",
+        "revision": "c1dacf4f57198320523b7eaebc6b0466567aaadc",
+        "sha256": "f77293028c6540dd097754be714e401e5fba8e8b0bc26b4406e9417296d124d7"
+      },
+      "state": "preparing",
+      "target_digest": "fb3cd6390d16b98a4cdce7b50cc3023738bb6a0981c63fb136a3af3441b5f455"
+    }
+  }
 }
